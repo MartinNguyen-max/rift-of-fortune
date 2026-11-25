@@ -1,6 +1,6 @@
 # Animation feature: finisher videos after a game
 
-Written from the owner's notes (originally in Danish). Do this after `docs/feedback/round3_feedback.md`.
+Written from the owner's notes (originally in Danish). Do this after the round 3 feedback.
 
 ## The idea
 

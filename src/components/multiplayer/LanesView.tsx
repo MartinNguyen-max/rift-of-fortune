@@ -17,6 +17,7 @@ import { CoinFlip } from './CoinFlip'
 import { EmoteBar } from './Emotes'
 import { RematchControls } from './LiveEndPanel'
 import { LiveEventStage } from './LiveEventStage'
+import { ResultBurst } from './ResultBurst'
 import { COIN_FLIP_MS, type LaneMatchup } from './liveEventText'
 import { SeriesScore } from './SeriesScore'
 import { SurrenderButton } from './SurrenderButton'
@@ -279,6 +280,7 @@ function LanesEndPanel({ room, round, outcome, mySide }: LanesEndPanelProps) {
         </>
       ) : (
         <div className="flex flex-col items-center">
+          <ResultBurst won={won} />
           <motion.img
             src={endOfGameIconUrl(won ? 'victory' : 'defeat')}
             alt=""

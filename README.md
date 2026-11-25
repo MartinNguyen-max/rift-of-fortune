@@ -7,7 +7,7 @@
 Roll random League of Legends champions, put them in roles on Summoner's Rift,<br>
 hand out random items and find out if your team is Challenger or Iron IV.
 
-### [▶ Play now at rift-of-fortune.vercel.app](https://rift-of-fortune.vercel.app)
+### [▶ Play now at rift-of-fortune.mmaxlab.com](https://rift-of-fortune.mmaxlab.com)
 
 <img src="docs/screenshots/rating.png" alt="A finished team on Summoner's Rift with its Bronze III rating and coach's notes" width="820">
 
@@ -35,10 +35,10 @@ hand out random items and find out if your team is Challenger or Iron IV.
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
 ![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?logo=framer&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Realtime-3FCF8E?logo=supabase&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-657_tests-6E9F18?logo=vitest&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-662_tests-6E9F18?logo=vitest&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
 
-- **Pure game logic.** Drafting, scoring, the match simulation and the multiplayer rules are plain TypeScript in [`src/game/`](src/game), separate from React and covered by 657 Vitest tests.
+- **Pure game logic.** Drafting, scoring, the match simulation and the multiplayer rules are plain TypeScript in [`src/game/`](src/game), separate from React and covered by 662 Vitest tests.
 - **Real-time multiplayer without a game server.** Lobbies use Supabase Realtime (Broadcast + Presence) and work from a shared link or a 5-character code.
 - **A data pipeline.** A Node script pulls Riot Data Dragon and Meraki Analytics data and trims it into typed JSON, so the game makes no live API calls for game data.
 - **Calibrated with data.** The rank cut-offs come from simulating thousands of random teams. The Daily uses a date-seeded random generator, so every player gets the same team.

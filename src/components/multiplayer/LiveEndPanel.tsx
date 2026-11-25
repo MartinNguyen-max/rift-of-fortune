@@ -14,6 +14,7 @@ import { Button } from '../Button'
 import { championIconById } from '../minigames/miniGameArt'
 import { routeHref } from '../useHashRoute'
 import { EmoteBar } from './Emotes'
+import { ResultBurst } from './ResultBurst'
 import { SeriesScore } from './SeriesScore'
 import type { Room } from './useRoom'
 
@@ -68,6 +69,7 @@ export function RematchControls({ room, round }: { room: Room; round: RoundState
 export function ResultHeading({ won, note }: { won: boolean; note: string }) {
   return (
     <div className="flex flex-col items-center">
+      <ResultBurst won={won} />
       <motion.img
         src={endOfGameIconUrl(won ? 'victory' : 'defeat')}
         alt=""

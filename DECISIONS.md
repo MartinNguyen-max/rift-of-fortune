@@ -187,7 +187,7 @@ Built on 2026-11-12 from the owner's six ideas. The owner asked for all of them,
 
 ## Feedback round 2 (2026-11-13)
 
-From the owner's two feedback files (`docs/feedback/`). The owner said: "Don't ask me anything now. Just do as you like." The open questions are listed at the end of the handover.
+From the owner's feedback notes. The owner said: "Don't ask me anything now. Just do as you like."
 
 - **One model for every mini-game, solo and Multiplayer** (`src/game/minigames/versus.ts`): two lists of whole-number moves; each game's pure rules settle the winner, list the missing moves, fill in poor moves for a player who is gone or out of time, and play the bot. The same screen runs against the bot and over the network. Details in [docs/minigames.md](docs/minigames.md).
 - **Mini-games:** visual three-picture tutorials (also in Multiplayer), personal records in localStorage (`minigame-bests`), big animated results. Per game: Duel shows a huge WON/LOST; Hook shows only the gold, the cooldown is a ring on Blitzcrank, and an early end says ACE!; Udyr gets a get-ready moment and a longer first key; Teemo walks a left-to-right path by tapping highlighted spots, with "Block Master Yi!" while planting; Ornn is easier (2, 2, 3 parts, smaller trays) with a FORGED! moment; Mundo has 3 round spots per side, moves one spot, a THROW/DODGE banner, a big timer and a spinning cleaver.
@@ -250,3 +250,18 @@ Game logic is pure and lives in `src/game/` (93 unit tests, covering every scori
 5. **Share result** as an image or link (no backend needed).
 6. **Upgrade to TypeScript 7** once `typescript-eslint` supports it, and remove the Vitest `vmThreads` workaround if it works on another machine or in CI.
 7. Then look at the Future Ideas in SPEC.md (match vs bots first, since it reuses the team score).
+
+## Search engines (SEO), batch 11
+
+Set up for Google Search Console. Not committed yet.
+
+- **Address:** `https://rift-of-fortune.mmaxlab.com/` (set up in Vercel like Stramin).
+- **Title and description** say what the game is: "Rift of Fortune: League of Legends champion roulette".
+- **Social preview:** Open Graph and Twitter tags in `index.html`. No image yet; a dedicated share image is a follow-up.
+- **`public/robots.txt` and `public/sitemap.xml`** are static files. There is one page, so no generator is needed.
+
+## Result screen after multiplayer (owner feedback 2026-11-26)
+
+- **Victory or Defeat covers the middle of the screen** for about 3 seconds after a multiplayer match (`src/components/multiplayer/ResultBurst.tsx`). The emblem drops in with a spin, the title punches in, and Defeat shakes. A tap closes it early.
+- Rendered in a portal, so the scaled result panel cannot clip it.
+- Shown in all three multiplayer result screens: Lanes (after the coin flip, if lives were level), Live match, and Team fight.
