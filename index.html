@@ -20,9 +20,32 @@
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Rift of Fortune: League of Legends champion roulette" />
     <meta name="twitter:description" content="Roll random champions, give them random items and see how your team ranks, from Iron to Challenger." />
+    <!-- Tells Google what the page is. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Rift of Fortune",
+        "url": "https://rift-of-fortune.mmaxlab.com/",
+        "description": "A free League of Legends fan game. Roll random champions, give them random items and see how your team ranks, from Iron to Challenger.",
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "author": { "@type": "Person", "name": "MartinNguyen-Max", "url": "https://mmaxlab.com/" }
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Readable before (and without) JavaScript. React replaces it when the game starts. -->
+    <div id="root">
+      <main style="max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; text-align: center">
+        <h1>Rift of Fortune</h1>
+        <p>Random champions. Random items. Honest feedback.</p>
+        <p>Rift of Fortune is a free League of Legends fan game you play in your browser. Roll random champions, place them on Summoner's Rift, give them random items and see how your team ranks, from Iron to Challenger.</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
