@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { useState, type ReactNode } from 'react'
+import { AboutGame } from '../components/AboutGame'
 import { Countdown } from '../components/Countdown'
 import { routeHref, type Route } from '../components/useHashRoute'
 import { championIconUrl, gameData, rankEmblemUrl, summonersRiftMapUrl } from '../data'
@@ -21,63 +22,66 @@ export function HomePage() {
   const [dailyRating] = useState(todaysDailyRating)
 
   return (
-    <div className="grid w-full max-w-4xl gap-6 md:grid-cols-2">
-      <ModeCard
-        route="classic"
-        badge="Main mode"
-        title="Classic"
-        cta="Play Classic"
-        art={<img src={summonersRiftMapUrl} alt="" className="size-full object-cover opacity-30" />}
-        delay={0}
-      >
-        Roll random champions and items, build a team and get ranked.
-      </ModeCard>
+    <>
+      <div className="grid w-full max-w-4xl gap-6 md:grid-cols-2">
+        <ModeCard
+          route="classic"
+          badge="Main mode"
+          title="Classic"
+          cta="Play Classic"
+          art={<img src={summonersRiftMapUrl} alt="" className="size-full object-cover opacity-30" />}
+          delay={0}
+        >
+          Roll random champions and items, build a team and get ranked.
+        </ModeCard>
 
-      <ModeCard
-        route="daily"
-        badge={`Daily #${number}`}
-        title="Daily Rift"
-        cta={dailyRating ? 'See your result' : "Play today's Daily"}
-        art={
-          <span className="font-display text-8xl font-black text-gold/15 select-none sm:text-9xl">#{number}</span>
-        }
-        delay={0.1}
-      >
-        Same team for everyone today. One try.
-        {dailyRating ? (
-          <span className="mt-3 flex items-center gap-3 rounded-lg border border-gold/20 bg-abyss/60 p-2">
-            <img src={rankEmblemUrl(dailyRating.rank.tier)} alt="" className="size-12 object-contain" />
-            <span className="flex flex-col">
-              <span className="font-display font-bold text-gold-light">
-                {rankLabel(dailyRating.rank)} · {dailyRating.score}
-              </span>
-              <span className="text-xs text-gold-light/60">
-                Next Daily in <Countdown />
+        <ModeCard
+          route="daily"
+          badge={`Daily #${number}`}
+          title="Daily Rift"
+          cta={dailyRating ? 'See your result' : "Play today's Daily"}
+          art={
+            <span className="font-display text-8xl font-black text-gold/15 select-none sm:text-9xl">#{number}</span>
+          }
+          delay={0.1}
+        >
+          Same team for everyone today. One try.
+          {dailyRating ? (
+            <span className="mt-3 flex items-center gap-3 rounded-lg border border-gold/20 bg-abyss/60 p-2">
+              <img src={rankEmblemUrl(dailyRating.rank.tier)} alt="" className="size-12 object-contain" />
+              <span className="flex flex-col">
+                <span className="font-display font-bold text-gold-light">
+                  {rankLabel(dailyRating.rank)} · {dailyRating.score}
+                </span>
+                <span className="text-xs text-gold-light/60">
+                  Next Daily in <Countdown />
+                </span>
               </span>
             </span>
-          </span>
-        ) : null}
-      </ModeCard>
+          ) : null}
+        </ModeCard>
 
-      <ModeCard
-        route="play"
-        badge="New · 1v1"
-        title="Multiplayer"
-        cta="Play a friend"
-        art={
-          <span className="font-display text-8xl font-black text-gold/15 select-none sm:text-9xl" aria-hidden="true">
-            1v1
-          </span>
-        }
-        delay={0.2}
-      >
-        Play a friend with a link. Best team and mini-games win.
-      </ModeCard>
+        <ModeCard
+          route="play"
+          badge="New · 1v1"
+          title="Multiplayer"
+          cta="Play a friend"
+          art={
+            <span className="font-display text-8xl font-black text-gold/15 select-none sm:text-9xl" aria-hidden="true">
+              1v1
+            </span>
+          }
+          delay={0.2}
+        >
+          Play a friend with a link. Best team and mini-games win.
+        </ModeCard>
 
-      <ModeCard route="minigames" badge="New" title="Mini-games" cta="Play mini-games" art={<MiniGameIcons />} delay={0.3}>
-        Quick champion games. Beat your best.
-      </ModeCard>
-    </div>
+        <ModeCard route="minigames" badge="New" title="Mini-games" cta="Play mini-games" art={<MiniGameIcons />} delay={0.3}>
+          Quick champion games. Beat your best.
+        </ModeCard>
+      </div>
+      <AboutGame />
+    </>
   )
 }
 
