@@ -259,6 +259,7 @@ Set up for Google Search Console. Not committed yet.
 - **Title and description** say what the game is: "Rift of Fortune: League of Legends champion roulette".
 - **Social preview:** Open Graph and Twitter tags in `index.html`. No image yet; a dedicated share image is a follow-up.
 - **`public/robots.txt` and `public/sitemap.xml`** are static files. There is one page, so no generator is needed.
+- **Readable text (2026-12-23):** `index.html` holds a short intro inside `#root` that React replaces, plus structured data (`VideoGame`). The home page explains the game in `AboutGame.tsx`.
 
 ## Result screen after multiplayer (owner feedback 2026-11-26)
 
